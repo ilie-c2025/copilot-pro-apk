@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Copilot Ridesharing Pro</title>
+  <style>
+    :root {
+      --bg-app: #0c0f14;
+      --bg-card: #151a23;
+      --bg-elevated: #1c2330;
+      --bg-input: #10141c;
+      --border: #283244;
+      --text-main: #f3f6fb;
+      --text-muted: #9aa6bc;
+      --accent: #e07a3f;
+      --accent-soft: rgba(224, 122, 63, 0.16);
+      --ok: #22c55e;
+      --warn: #eab308;
+      --bad: #ef4444;
+      --radius: 14px;
+    }
+
+    body[data-theme="slate-cyan"] {
+      --bg-app: #081218;
+      --bg-card: #0f1e28;
+      --bg-elevated: #152937;
+      --bg-input: #0a161e;
+      --border: #203c4e;
+      --text-main: #eef8fc;
+      --text-muted: #8fb0c2;
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.16);
+    }
+
+    body[data-theme="daylight-crisp"] {
+      --bg-app: #f3f5f8;
+      --bg-card: #ffffff;
+      --bg-elevated: #eef2f6;
+      --bg-input: #f8fafc;
+      --border: #d5dde7;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --accent: #c2591e;
+      --accent-soft: rgba(194, 89, 30, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-pro {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .theme-switch {
+      display: flex;
+      gap: 4px;
+      background: var(--bg-input);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 7px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .theme-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    main {
+      padding: 12px 14px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    button.btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button.btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    button.btn-ok {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    button.btn-bad {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: var(--bad);
+      color: var(--bad);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .offer-box {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: var(--bg-elevated);
+    }
+
+    .offer-box.verdict-ok {
+      border-color: var(--ok);
+    }
+
+    .offer-box.verdict-warn {
+      border-color: var(--warn);
+    }
+
+    .offer-box.verdict-bad {
+      border-color: var(--bad);
+    }
+
+    .offer-box.zone-alert {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: var(--bad);
+    }
+
+    .offer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .verdict-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .verdict-pill.ok {
+      background: rgba(34, 197, 94, 0.2);
+      color: var(--ok);
+    }
+
+    .verdict-pill.warn {
+      background: rgba(234, 179, 8, 0.2);
+      color: var(--warn);
+    }
+
+    .verdict-pill.bad {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--bad);
+    }
+
+    .zone-banner {
+      display: none;
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bad);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .zone-banner.visible {
+      display: block;
+    }
+
+    .route-line {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .route-row {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .route-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .kpi {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .kpi-lbl {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .list-item {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .list-main {
+      font-size: 13px;
+    }
+
+    .list-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .switch-row:last-child {
+      border-bottom: none;
+    }
+
+    .switch-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .floating-card-preview {
+      margin-top: 12px;
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: var(--bg-elevated);
+    }
+
+    .floating-card-preview.zone-alert {
+      border-color: var(--bad);
+      background: rgba(239, 68, 68, 0.14);
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      margin-top: 8px;
+      display: none;
+    }
+
+    .preview-img.visible {
+      display: block;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 6px 4px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 2px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--accent);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body data-theme="midnight-copper">
+  <header>
+    <div class="brand">
+      <div class="brand-title">
+        <span>Copilot Ridesharing</span>
+        <span class="badge-pro">PRO</span>
+      </div>
+      <div class="brand-sub" id="headerSub">Sibiu • Uber &amp; Bolt • Auto-citire activă</div>
+    </div>
+    <div class="theme-switch" aria-label="Temă interfață">
+      <button class="theme-btn active" data-theme="midnight-copper" onclick="setTheme('midnight-copper')">Copper</button>
+      <button class="theme-btn" data-theme="slate-cyan" onclick="setTheme('slate-cyan')">Cyan</button>
+      <button class="theme-btn" data-theme="daylight-crisp" onclick="setTheme('daylight-crisp')">Day</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: ACASĂ -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="card">
+        <div class="card-title">
+          <span>Ultima propunere analizată</span>
+          <span id="homeSourceBadge" style="color: var(--accent);">SIMULARE</span>
+        </div>
+
+        <div id="homeZoneBanner" class="zone-banner">
+          ALERTĂ ZONĂ SENSIBILĂ / TRAFIC SIBIU — VERIFICĂ RUTA ȘI TIMPUL
+        </div>
+
+        <div id="homeOfferBox" class="offer-box verdict-ok">
+          <div class="offer-top">
+            <div>
+              <strong id="homePlatformFare" style="font-size: 18px;">UBER • 28.00 RON</strong>
+              <div id="homeMetaLine" class="list-sub">Distanță: 8.5 km • Durată: 18 min • Preluare: 1.4 km</div>
+            </div>
+            <span id="homeVerdictPill" class="verdict-pill ok">RENTABIL</span>
+          </div>
+
+          <div class="route-line">
+            <div class="route-row"><strong>Preluare:</strong> <span id="homePickup">Piața Unirii, Sibiu</span></div>
+            <div class="route-row"><strong>Destinație:</strong> <span id="homeDropoff">Aeroportul Internațional Sibiu</span></div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-val" id="kpiLeiKm">3.29</div>
+              <div class="kpi-lbl">LEI / KM</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-val" id="kpiLeiMin">1.56</div>
+              <div class="kpi-lbl">LEI / MIN</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-val" id="kpiProfit">20.78</div>
+              <div class="kpi-lbl">PROFIT EST.</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-val" id="kpiTotalKm">9.9</div>
+              <div class="kpi-lbl">KM TOTALI</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="simulateOffer('Uber')">Simulează Uber</button>
+          <button class="btn" onclick="simulateOffer('Bolt')">Simulează Bolt</button>
+          <button class="btn btn-ok" onclick="recordLastOffer('Acceptată')">Salvează cursă</button>
+          <button class="btn" onclick="speakCurrentOffer()">🔊 Citește oferta</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Status servicii &amp; utilitare</span></div>
+        <div class="list-item">
+          <div>
+            <div class="list-main">Serviciu Accesibilitate (Uber / Bolt)</div>
+            <div class="list-sub" id="accStatusText">Citire automată peste Waze și alte aplicații</div>
+          </div>
+          <button class="btn" onclick="requestAccessibility()">Activează</button>
+        </div>
+        <div class="list-item">
+          <div>
+            <div class="list-main">Card informativ peste ecran (fără butoane Acceptă/Respinge)</div>
+            <div class="list-sub" id="overlayStatusText">Durată afișare: <span id="homeOverlaySec">10</span>s</div>
+          </div>
+          <button class="btn" onclick="requestOverlay()">Permisiune</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn" onclick="downloadIndexHtml()">💾 Descarcă index.html</button>
+          <button class="btn" onclick="switchTab('live')">📸 Captură ecran</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FLUX LIVE -->
+    <section id="tab-live" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span>Introducere manuală / Test punte nativă</span></div>
+        <div class="grid-2">
+          <div>
+            <label for="inPlatform">Platformă</label>
+            <select id="inPlatform">
+              <option value="Uber">Uber</option>
+              <option value="Bolt">Bolt</option>
+            </select>
+          </div>
+          <div>
+            <label for="inFare">Tarif (RON)</label>
+            <input id="inFare" type="number" step="0.5" value="26" />
+          </div>
+          <div>
+            <label for="inDist">Distanță cursă (km)</label>
+            <input id="inDist" type="number" step="0.1" value="7.2" />
+          </div>
+          <div>
+            <label for="inMin">Durată cursă (min)</label>
+            <input id="inMin" type="number" step="1" value="16" />
+          </div>
+          <div>
+            <label for="inPickupKm">Distanță preluare (km)</label>
+            <input id="inPickupKm" type="number" step="0.1" value="1.2" />
+          </div>
+          <div>
+            <label for="inPayment">Plată</label>
+            <select id="inPayment">
+              <option value="Cash">Cash</option>
+              <option value="Card">Card</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top: 10px;">
+          <label for="inPickup">Preluare</label>
+          <input id="inPickup" type="text" value="Calea Dumbrăvii 45, Sibiu" />
+        </div>
+        <div style="margin-top: 10px;">
+          <label for="inDropoff">Destinație</label>
+          <input id="inDropoff" type="text" value="Autogara Turnișor, Sibiu" />
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="evaluateFromForm()">Analizează ofertă</button>
+          <button class="btn" onclick="triggerScreenCapture()">📸 Captură ecran acum</button>
+        </div>
+
+        <img id="liveScreenshotImg" class="preview-img" alt="Captură de ecran" />
+        <div id="liveScreenshotInfo" class="list-sub" style="margin-top: 6px;">Nicio captură de ecran realizată în sesiune.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Jurnal oferte detectate (Flux Live)</span></div>
+        <div id="liveFeedList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ISTORIC -->
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>Reconciliere &amp; curse salvate</span>
+          <button class="btn btn-bad" onclick="clearHistory()">Șterge tot</button>
+        </div>
+        <div id="historySummary" class="list-sub" style="margin-bottom: 10px;">0 curse salvate</div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STATISTICI -->
+    <section id="tab-stats" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span>Performanță &amp; economie</span></div>
+        <div class="grid-2">
+          <div class="stat-box">
+            <div class="stat-num" id="statTotalRevenue">0.00 RON</div>
+            <div class="stat-label">Încasări totale</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statTotalProfit">0.00 RON</div>
+            <div class="stat-label">Profit net estimat</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statAvgKm">0.00 LEI</div>
+            <div class="stat-label">Medie LEI / KM</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="statTotalRides">0</div>
+            <div class="stat-label">Curse înregistrate</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BON FISCAL -->
+    <section id="tab-fiscal" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span>Casă de marcat • Daisy Compact S</span></div>
+        <div class="list-item">
+          <div>
+            <div class="list-main">Serie aparat fiscal</div>
+            <div class="list-sub">Daisy Compact S • Bluetooth / Zeus Service</div>
+          </div>
+          <strong>ECR6001106861</strong>
+        </div>
+        <div class="grid-2" style="margin-top: 10px;">
+          <div>
+            <label for="fiscalAmount">Sumă bon fiscal (RON)</label>
+            <input id="fiscalAmount" type="number" step="0.01" value="28.00" />
+          </div>
+          <div>
+            <label for="fiscalDesc">Descriere cursă</label>
+            <input id="fiscalDesc" type="text" value="Transport persoane ridesharing" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="emitFiscalReceipt()">Emite bon fiscal (Daisy)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Bonuri emise</span></div>
+        <div id="fiscalList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SETĂRI -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card">
+        <div class="card-title"><span>Praguri rentabilitate &amp; costuri</span></div>
+        <div class="grid-2">
+          <div>
+            <label for="setMinLeiKm">Minim LEI / KM</label>
+            <input id="setMinLeiKm" type="number" step="0.1" value="2.5" onchange="saveSettings()" />
+          </div>
+          <div>
+            <label for="setMinLeiMin">Minim LEI / MIN</label>
+            <input id="setMinLeiMin" type="number" step="0.1" value="1.2" onchange="saveSettings()" />
+          </div>
+          <div>
+            <label for="setCostPerKm">Cost combustibil / uzură (LEI/km)</label>
+            <input id="setCostPerKm" type="number" step="0.05" value="0.72" onchange="saveSettings()" />
+          </div>
+          <div>
+            <label for="setOverlaySec">Durată card informativ (secunde)</label>
+            <input id="setOverlaySec" type="number" min="3" max="30" value="10" onchange="saveSettings()" />
+          </div>
+        </div>
+        <div style="margin-top: 10px;">
+          <label for="setAlertZones">Zone Sibiu pentru alertă roșie (separate prin virgulă)</label>
+          <input id="setAlertZones" type="text" value="Aeroport, Turnișor, Veștem, Cisnădie, Șelimbăr" onchange="saveSettings()" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Voce română TTS, PiP &amp; card informativ</span></div>
+        <div class="switch-row">
+          <div>
+            <div class="list-main">Citire vocală ofertă (Română TTS)</div>
+            <div class="list-sub">Anunță tariful, distanța și ruta la sosirea ofertei</div>
+          </div>
+          <input id="setTtsEnabled" type="checkbox" checked onchange="saveSettings()" />
+        </div>
+        <div class="switch-row">
+          <div>
+            <div class="list-main">Mod PiP / Notificări peste Waze</div>
+            <div class="list-sub">Menține vizibilitatea alertelor peste navigație</div>
+          </div>
+          <input id="setPipEnabled" type="checkbox" checked onchange="saveSettings()" />
+        </div>
+        <div class="switch-row">
+          <div>
+            <div class="list-main">Card informativ fără butoane Acceptă/Respinge</div>
+            <div class="list-sub">Afișează doar datele utile (fără buton lateral plutitor)</div>
+          </div>
+          <input id="setInfoOnlyOverlay" type="checkbox" checked onchange="saveSettings()" />
+        </div>
+
+        <div id="floatingCardPreview" class="floating-card-preview">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong id="previewTitle">CARD INFORMATIV • <span id="previewSec">10</span>s</strong>
+            <span style="font-size: 11px; color: var(--text-muted);">FĂRĂ BUTOANE ACȚIUNE</span>
+          </div>
+          <div id="previewRoute" class="list-sub" style="margin-top: 6px; color: var(--text-main);">
+            Preluare: Piața Unirii • Destinație: Aeroportul Sibiu
+          </div>
+          <div id="previewMetrics" class="list-sub" style="margin-top: 4px;">
+            28.00 RON • 3.29 LEI/km • 1.56 LEI/min
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigare principală">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠<span>Acasă</span></button>
+    <button class="nav-btn" data-tab="live" onclick="switchTab('live')">📡<span>Flux Live</span></button>
+    <button class="nav-btn" data-tab="history" onclick="switchTab('history')">📋<span>Istoric</span></button>
+    <button class="nav-btn" data-tab="stats" onclick="switchTab('stats')">📊<span>Statistici</span></button>
+    <button class="nav-btn" data-tab="fiscal" onclick="switchTab('fiscal')">🧾<span>Bon Fiscal</span></button>
+    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">⚙️<span>Setări</span></button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "copilot_ridesharing_pro_v1";
+
+    const defaultState = {
+      theme: "midnight-copper",
+      settings: {
+        minLeiKm: 2.5,
+        minLeiMin: 1.2,
+        costPerKm: 0.72,
+        overlaySec: 10,
+        alertZones: "Aeroport, Turnișor, Veștem, Cisnădie, Șelimbăr",
+        ttsEnabled: true,
+        pipEnabled: true,
+        infoOnlyOverlay: true
+      },
+      lastOffer: {
+        platform: "Uber",
+        fare: 28,
+        distanceKm: 8.5,
+        durationMin: 18,
+        pickupKm: 1.4,
+        pickup: "Piața Unirii, Sibiu",
+        dropoff: "Aeroportul Internațional Sibiu",
+        payment: "Card",
+        source: "SIMULARE"
+      },
+      liveFeed: [],
+      history: [],
+      receipts: []
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          settings: { ...structuredClone(defaultState.settings), ...(parsed.settings || {}) },
+          lastOffer: { ...structuredClone(defaultState.lastOffer), ...(parsed.lastOffer || {}) }
+        };
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function setTheme(themeName) {
+      state.theme = themeName;
+      document.body.setAttribute("data-theme", themeName);
+      document.querySelectorAll(".theme-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.theme === themeName);
+      });
+      saveState();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      const panel = document.getElementById("tab-" + tabId);
+      const btn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+      if (panel) panel.classList.add("active");
+      if (btn) btn.classList.add("active");
+      if (tabId === "history") renderHistory();
+      if (tabId === "stats") renderStats();
+      if (tabId === "fiscal") renderReceipts();
+      if (tabId === "live") renderLiveFeed();
+    }
+
+    function evaluateOffer(offer) {
+      const fare = Math.max(0, Number(offer.fare) || 0);
+      const dist = Math.max(0.1, Number(offer.distanceKm) || 0.1);
+      const pickupKm = Math.max(0, Number(offer.pickupKm) || 0);
+      const min = Math.max(1, Number(offer.durationMin) || 1);
+      const totalKm = dist + pickupKm;
+
+      const leiPerKm = fare / totalKm;
+      const leiPerMin = fare / min;
+      const estimatedProfit = fare - totalKm * state.settings.costPerKm;
+
+      const zones = (state.settings.alertZones || "")
+        .split(",")
+        .map((z) => z.trim().toLowerCase())
+        .filter(Boolean);
+
+      const routeText = `${offer.pickup || ""} ${offer.dropoff || ""}`.toLowerCase();
+      const zoneAlert = zones.some((z) => routeText.includes(z));
+
+      let verdict = "RENTABIL";
+      let verdictClass = "ok";
+      if (leiPerKm < state.settings.minLeiKm || leiPerMin < state.settings.minLeiMin) {
+        verdict = "SLAB";
+        verdictClass = "bad";
+      } else if (leiPerKm < state.settings.minLeiKm * 1.2) {
+        verdict = "LIMITĂ";
+        verdictClass = "warn";
+      }
+
+      return {
+        ...offer,
+        fare,
+        distanceKm: dist,
+        pickupKm,
+        durationMin: min,
+        totalKm,
+        leiPerKm,
+        leiPerMin,
+        estimatedProfit,
+        zoneAlert,
+        verdict,
+        verdictClass
+      };
+    }
+
+    function renderOfferUI() {
+      const ev = evaluateOffer(state.lastOffer);
+      state.lastOffer = { ...state.lastOffer, ...ev };
+
+      document.getElementById("homeSourceBadge").textContent = ev.source || "ACTIV";
+      document.getElementById("homePlatformFare").textContent = `${(ev.platform || "UBER").toUpperCase()} • ${ev.fare.toFixed(2)} RON`;
+      document.getElementById("homeMetaLine").textContent =
+        `Cursă: ${ev.distanceKm.toFixed(1)} km • Durată: ${ev.durationMin} min • Preluare: ${ev.pickupKm.toFixed(1)} km • ${ev.payment || "Card"}`;
+
+      document.getElementById("homePickup").textContent = ev.pickup || "Nedefinit";
+      document.getElementById("homeDropoff").textContent = ev.dropoff || "Nedefinit";
+
+      document.getElementById("kpiLeiKm").textContent = ev.leiPerKm.toFixed(2);
+      document.getElementById("kpiLeiMin").textContent = ev.leiPerMin.toFixed(2);
+      document.getElementById("kpiProfit").textContent = ev.estimatedProfit.toFixed(2);
+      document.getElementById("kpiTotalKm").textContent = ev.totalKm.toFixed(1);
+
+      const pill = document.getElementById("homeVerdictPill");
+      pill.textContent = ev.verdict;
+      pill.className = `verdict-pill ${ev.verdictClass}`;
+
+      const box = document.getElementById("homeOfferBox");
+      box.className = `offer-box verdict-${ev.verdictClass}${ev.zoneAlert ? " zone-alert" : ""}`;
+
+      const banner = document.getElementById("homeZoneBanner");
+      banner.classList.toggle("visible", !!ev.zoneAlert);
+
+      document.getElementById("homeOverlaySec").textContent = state.settings.overlaySec;
+      document.getElementById("previewSec").textContent = state.settings.overlaySec;
+      document.getElementById("previewRoute").textContent =
+        `Preluare: ${ev.pickup || "-"} • Destinație: ${ev.dropoff || "-"}`;
+      document.getElementById("previewMetrics").textContent =
+        `${ev.fare.toFixed(2)} RON • ${ev.leiPerKm.toFixed(2)} LEI/km • ${ev.leiPerMin.toFixed(2)} LEI/min`;
+
+      const fPreview = document.getElementById("floatingCardPreview");
+      fPreview.classList.toggle("zone-alert", !!ev.zoneAlert);
+
+      document.getElementById("fiscalAmount").value = ev.fare.toFixed(2);
+      saveState();
+    }
+
+    function pushOffer(rawOffer, speakNow = true) {
+      const ev = evaluateOffer(rawOffer);
+      state.lastOffer = ev;
+      state.liveFeed.unshift({
+        ...ev,
+        time: new Date().toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      });
+      if (state.liveFeed.length > 30) state.liveFeed.length = 30;
+      renderOfferUI();
+      renderLiveFeed();
+
+      if (window.AndroidBridge && typeof window.AndroidBridge.onOfferEvaluated === "function") {
+        try {
+          window.AndroidBridge.onOfferEvaluated(JSON.stringify(ev));
+        } catch (e) {}
+      }
+
+      if (speakNow && state.settings.ttsEnabled) {
+        speakCurrentOffer();
+      }
+    }
+
+    function simulateOffer(platform) {
+      const samples = [
+        {
+          platform,
+          fare: 28.0,
+          distanceKm: 8.5,
+          durationMin: 18,
+          pickupKm: 1.4,
+          pickup: "Piața Unirii, Sibiu",
+          dropoff: "Aeroportul Internațional Sibiu",
+          payment: "Card",
+          source: "SIMULARE"
+        },
+        {
+          platform,
+          fare: 19.5,
+          distanceKm: 5.4,
+          durationMin: 14,
+          pickupKm: 1.1,
+          pickup: "Strada Nicolae Bălcescu, Sibiu",
+          dropoff: "Autogara Turnișor, Sibiu",
+          payment: "Cash",
+          source: "SIMULARE"
+        },
+        {
+          platform,
+          fare: 14.0,
+          distanceKm: 7.8,
+          durationMin: 22,
+          pickupKm: 2.3,
+          pickup: "Cartier Hipodrom, Sibiu",
+          dropoff: "Veștem, jud. Sibiu",
+          payment: "Card",
+          source: "SIMULARE"
+        }
+      ];
+      const pick = samples[Math.floor(Math.random() * samples.length)];
+      pushOffer(pick, true);
+      showToast(`Ofertă ${platform} analizată`);
+    }
+
+    function evaluateFromForm() {
+      pushOffer({
+        platform: document.getElementById("inPlatform").value,
+        fare: Number(document.getElementById("inFare").value),
+        distanceKm: Number(document.getElementById("inDist").value),
+        durationMin: Number(document.getElementById("inMin").value),
+        pickupKm: Number(document.getElementById("inPickupKm").value),
+        pickup: document.getElementById("inPickup").value.trim(),
+        dropoff: document.getElementById("inDropoff").value.trim(),
+        payment: document.getElementById("inPayment").value,
+        source: "MANUAL"
+      }, true);
+      switchTab("home");
+      showToast("Oferta a fost evaluată");
+    }
+
+    // Punte nativă apelată din OfferReaderService.kt / MainActivity.kt
+    window.receiveNativeOffer = function (data) {
+      try {
+        const obj = typeof data === "string" ? JSON.parse(data) : (data || {});
+        pushOffer({
+          platform: obj.platform || "Uber",
+          fare: obj.fare ?? obj.price ?? 0,
+          distanceKm: obj.distanceKm ?? obj.km ?? 1,
+          durationMin: obj.durationMin ?? obj.min ?? 10,
+          pickupKm: obj.pickupKm ?? 0.5,
+          pickup: obj.pickup || obj.from || "Preluare nedetectată",
+          dropoff: obj.dropoff || obj.to || "Destinație nedetectată",
+          payment: obj.payment || "Card",
+          source: "NATIV"
+        }, true);
+      } catch (e) {
+        showToast("Eroare la citirea ofertei native");
+      }
+    };
+
+    function speakCurrentOffer() {
+      if (!("speechSynthesis" in window)) {
+        showToast("TTS indisponibil în acest WebView");
+        return;
+      }
+      const ev = state.lastOffer;
+      const zonePart = ev.zoneAlert ? " Atenție, zonă de alertă." : "";
+      const txt = `${ev.platform}, ${ev.fare.toFixed(0)} lei, ${ev.distanceKm.toFixed(1)} kilometri. Preluare din ${ev.pickup}, destinație ${ev.dropoff}. ${ev.verdict}.${zonePart}`;
+      const utter = new SpeechSynthesisUtterance(txt);
+      utter.lang = "ro-RO";
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderLiveFeed() {
+      const list = document.getElementById("liveFeedList");
+      if (!state.liveFeed.length) {
+        list.innerHTML = `<div class="list-sub">Nu există oferte în jurnal încă.</div>`;
+        return;
+      }
+      list.innerHTML = state.liveFeed.map((item, idx) => `
+        <div class="list-item">
+          <div>
+            <div class="list-main"><strong>${item.platform} • ${Number(item.fare).toFixed(2)} RON</strong> (${item.verdict})</div>
+            <div class="list-sub">${item.pickup || "-"} → ${item.dropoff || "-"} • ${item.time || ""}</div>
+          </div>
+          <button class="btn" onclick="loadFeedItem(${idx})">Afișează</button>
+        </div>
+      `).join("");
+    }
+
+    function loadFeedItem(idx) {
+      const item = state.liveFeed[idx];
+      if (!item) return;
+      state.lastOffer = item;
+      renderOfferUI();
+      switchTab("home");
+    }
+
+    function recordLastOffer(status) {
+      const ev = evaluateOffer(state.lastOffer);
+      state.history.unshift({
+        id: Date.now(),
+        status,
+        platform: ev.platform,
+        fare: ev.fare,
+        distanceKm: ev.distanceKm,
+        pickupKm: ev.pickupKm,
+        durationMin: ev.durationMin,
+        pickup: ev.pickup,
+        dropoff: ev.dropoff,
+        payment: ev.payment,
+        estimatedProfit: ev.estimatedProfit,
+        reconciled: status === "Acceptată",
+        date: new Date().toLocaleString("ro-RO")
+      });
+      saveState();
+      showToast(`Cursă salvată (${status})`);
+    }
+
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      const summary = document.getElementById("historySummary");
+      summary.textContent = `${state.history.length} curse salvate`;
+      if (!state.history.length) {
+        list.innerHTML = `<div class="list-sub">Nicio cursă în istoric.</div>`;
+        return;
+      }
+      list.innerHTML = state.history.map((h) => `
+        <div class="list-item">
+          <div>
+            <div class="list-main"><strong>${h.platform} • ${Number(h.fare).toFixed(2)} RON</strong> • ${h.status}</div>
+            <div class="list-sub">${h.pickup || "-"} → ${h.dropoff || "-"} • ${h.date}</div>
+          </div>
+          <button class="btn ${h.reconciled ? "btn-ok" : ""}" onclick="toggleReconcile(${h.id})">
+            ${h.reconciled ? "Reconciliat" : "Reconciliază"}
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function toggleReconcile(id) {
+      const item = state.history.find((x) => x.id === id);
+      if (!item) return;
+      item.reconciled = !item.reconciled;
+      saveState();
+      renderHistory();
+    }
+
+    function clearHistory() {
+      state.history = [];
+      saveState();
+      renderHistory();
+      showToast("Istoricul a fost șters");
+    }
+
+    function renderStats() {
+      const rides = state.history;
+      const totalRevenue = rides.reduce((s, r) => s + (Number(r.fare) || 0), 0);
+      const totalProfit = rides.reduce((s, r) => s + (Number(r.estimatedProfit) || 0), 0);
+      const totalKm = rides.reduce((s, r) => s + (Number(r.distanceKm) || 0) + (Number(r.pickupKm) || 0), 0);
+      const avgKm = totalKm > 0 ? totalRevenue / totalKm : 0;
+
+      document.getElementById("statTotalRevenue").textContent = `${totalRevenue.toFixed(2)} RON`;
+      document.getElementById("statTotalProfit").textContent = `${totalProfit.toFixed(2)} RON`;
+      document.getElementById("statAvgKm").textContent = `${avgKm.toFixed(2)} LEI`;
+      document.getElementById("statTotalRides").textContent = String(rides.length);
+    }
+
+    function emitFiscalReceipt() {
+      const amount = Math.max(0, Number(document.getElementById("fiscalAmount").value) || 0);
+      const desc = document.getElementById("fiscalDesc").value.trim() || "Cursă ridesharing";
+      const receipt = {
+        id: Date.now(),
+        serial: "ECR6001106861",
+        amount,
+        desc,
+        time: new Date().toLocaleString("ro-RO")
+      };
+      state.receipts.unshift(receipt);
+      saveState();
+      renderReceipts();
+
+      if (window.AndroidBridge && typeof window.AndroidBridge.emitFiscalReceipt === "function") {
+        try {
+          window.AndroidBridge.emitFiscalReceipt(JSON.stringify(receipt));
+        } catch (e) {}
+      }
+      showToast(`Bon emis (${amount.toFixed(2)} RON)`);
+    }
+
+    function renderReceipts() {
+      const list = document.getElementById("fiscalList");
+      if (!state.receipts.length) {
+        list.innerHTML = `<div class="list-sub">Niciun bon fiscal emis încă.</div>`;
+        return;
+      }
+      list.innerHTML = state.receipts.map((r) => `
+        <div class="list-item">
+          <div>
+            <div class="list-main"><strong>${Number(r.amount).toFixed(2)} RON</strong> • ${r.serial}</div>
+            <div class="list-sub">${r.desc} • ${r.time}</div>
+          </div>
+          <span style="color: var(--ok); font-weight: 700; font-size: 12px;">EMIS</span>
+        </div>
+      `).join("");
+    }
+
+    function saveSettings() {
+      state.settings.minLeiKm = Number(document.getElementById("setMinLeiKm").value) || 2.5;
+      state.settings.minLeiMin = Number(document.getElementById("setMinLeiMin").value) || 1.2;
+      state.settings.costPerKm = Number(document.getElementById("setCostPerKm").value) || 0.72;
+      state.settings.overlaySec = Math.min(30, Math.max(3, Number(document.getElementById("setOverlaySec").value) || 10));
+      state.settings.alertZones = document.getElementById("setAlertZones").value;
+      state.settings.ttsEnabled = document.getElementById("setTtsEnabled").checked;
+      state.settings.pipEnabled = document.getElementById("setPipEnabled").checked;
+      state.settings.infoOnlyOverlay = document.getElementById("setInfoOnlyOverlay").checked;
+
+      if (window.AndroidBridge && typeof window.AndroidBridge.updateSettings === "function") {
+        try {
+          window.AndroidBridge.updateSettings(JSON.stringify(state.settings));
+        } catch (e) {}
+      }
+      renderOfferUI();
+      showToast("Setări salvate");
+    }
+
+    function applySettingsToInputs() {
+      document.getElementById("setMinLeiKm").value = state.settings.minLeiKm;
+      document.getElementById("setMinLeiMin").value = state.settings.minLeiMin;
+      document.getElementById("setCostPerKm").value = state.settings.costPerKm;
+      document.getElementById("setOverlaySec").value = state.settings.overlaySec;
+      document.getElementById("setAlertZones").value = state.settings.alertZones;
+      document.getElementById("setTtsEnabled").checked = state.settings.ttsEnabled;
+      document.getElementById("setPipEnabled").checked = state.settings.pipEnabled;
+      document.getElementById("setInfoOnlyOverlay").checked = state.settings.infoOnlyOverlay;
+    }
+
+    function requestAccessibility() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.openAccessibilitySettings === "function") {
+        window.AndroidBridge.openAccessibilitySettings();
+      } else {
+        showToast("Activează Accesibilitatea din Setări Android");
+      }
+    }
+
+    function requestOverlay() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.openOverlaySettings === "function") {
+        window.AndroidBridge.openOverlaySettings();
+      } else {
+        showToast("Activează Afișarea peste alte aplicații în Android");
+      }
+    }
+
+    function triggerScreenCapture() {
+      if (window.AndroidBridge && typeof window.AndroidBridge.captureScreen === "function") {
+        window.AndroidBridge.captureScreen();
+        showToast("Se realizează captura de ecran...");
+      } else {
+        const canvas = document.createElement("canvas");
+        canvas.width = 640;
+        canvas.height = 320;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#151a23";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#f3f6fb";
+        ctx.font = "bold 20px sans-serif";
+        ctx.fillText("Copilot Ridesharing Pro - Snapshot", 24, 50);
+        ctx.font = "16px sans-serif";
+        ctx.fillText(`Ofertă: ${state.lastOffer.platform} • ${Number(state.lastOffer.fare).toFixed(2)} RON`, 24, 95);
+        ctx.fillText(`Preluare: ${state.lastOffer.pickup}`, 24, 135);
+        ctx.fillText(`Destinație: ${state.lastOffer.dropoff}`, 24, 175);
+        ctx.fillText(`Generat: ${new Date().toLocaleTimeString("ro-RO")}`, 24, 225);
+        window.receiveNativeScreenshot(canvas.toDataURL("image/png"));
+        showToast("Captură de previzualizare generată");
+      }
+    }
+
+    window.receiveNativeScreenshot = function (dataUrlOrBase64) {
+      if (!dataUrlOrBase64) return;
+      const src = dataUrlOrBase64.startsWith("data:image")
+        ? dataUrlOrBase64
+        : "data:image/png;base64," + dataUrlOrBase64;
+      const img = document.getElementById("liveScreenshotImg");
+      img.src = src;
+      img.classList.add("visible");
+      document.getElementById("liveScreenshotInfo").textContent =
+        "Captură actualizată la " + new Date().toLocaleTimeString("ro-RO");
+    };
+
+    function downloadIndexHtml() {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Fișierul index.html a fost descărcat");
+    }
+
+    setTheme(state.theme);
+    applySettingsToInputs();
+    renderOfferUI();
+    renderLiveFeed();
+  </script>
+</body>
+</html>
