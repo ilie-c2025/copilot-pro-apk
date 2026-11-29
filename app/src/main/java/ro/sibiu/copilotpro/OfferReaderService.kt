@@ -81,7 +81,7 @@ class OfferReaderService : AccessibilityService() {
         }
 
         handler.post {
-            MainActivity.onNativeOfferReceived(applicationContext, obj.toString())
+            MainActivity.sendOfferToWeb(obj.toString())
         }
     }
 
