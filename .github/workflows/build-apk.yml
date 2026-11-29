@@ -23,6 +23,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Sync web UI to Android assets
+        run: |
+          mkdir -p app/src/main/assets
+          cp index.html app/src/main/assets/index.html
+
       - name: Accept SDK licenses & build APK
         run: |
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
